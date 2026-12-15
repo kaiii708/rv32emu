@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 #if HAVE_MMAP
-	#include <sys/mman.h>
+#include <sys/mman.h>
 #endif
 #include <sys/stat.h>
 
@@ -35,9 +35,9 @@
 #else
 #define FILENO(x) _fileno(x)
 #ifndef STDIN_FILENO
-	#define STDIN_FILENO FILENO(stdin)
-	#define STDOUT_FILENO FILENO(stdout)
-	#define STDERR_FILENO FILENO(stderr)
+#define STDIN_FILENO FILENO(stdin)
+#define STDOUT_FILENO FILENO(stdout)
+#define STDERR_FILENO FILENO(stderr)
 #endif
 #endif
 
