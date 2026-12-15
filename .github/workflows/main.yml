@@ -596,6 +596,7 @@ jobs:
         install: >-
           make
           git
+          bc
           diffutils
           which
           curl
