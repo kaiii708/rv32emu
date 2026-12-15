@@ -605,12 +605,14 @@ jobs:
         pacboy: >-
           clang:p
 
-    - name: make config
-      run: make defconfig
-
     # JIT, SDL and system emulation are not ported to Windows yet
+    - name: make config
+      run: make interpreter_defconfig
+
+    # The embedding API (src/api.c) does not build on Windows yet. An explicit
+    # ENABLE_SYSTEM=0 keeps its tests (check-api) out of "make check".
     - name: check
-      run: make CC=clang ENABLE_JIT=0 ENABLE_SDL=0 ENABLE_SYSTEM=0 check -j$(nproc)
+      run: make CC=clang ENABLE_SDL=0 ENABLE_SYSTEM=0 check -j$(nproc)
 
     - name: Check DLL dependencies
       run: |
